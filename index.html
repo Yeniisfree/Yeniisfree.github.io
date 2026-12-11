@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ye Eun Baek</title>
+<meta name="description" content="Ye Eun Baek (백예은) — researcher in inflammaging, innate immunity, skeletal muscle aging and neuroinflammation. Incoming Ph.D. student in Bioinformatics, Korea University.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Korea University crimson palette */
+    --bg: #f6f4f3;
+    --surface: #ffffff;
+    --surface-2: #faf8f7;
+    --text: #1d1718;
+    --muted: #665c5e;
+    --line: #ebe4e3;
+    --accent: #8b0029;
+    --accent-2: #9a7b4f;
+    --accent-soft: #f7e6ea;
+    --shadow: 0 1px 2px rgba(60, 20, 30, .04), 0 8px 24px rgba(60, 20, 30, .06);
+    --hero-a: #8b0029;
+    --hero-b: #4a0016;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141012;
+      --surface: #1d181a;
+      --surface-2: #231d20;
+      --text: #efe8ea;
+      --muted: #a99ca0;
+      --line: #33292c;
+      --accent: #f08aa0;
+      --accent-2: #d4b483;
+      --accent-soft: #3a1f27;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+      --hero-a: #6e0021;
+      --hero-b: #2e000e;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141012;
+    --surface: #1d181a;
+    --surface-2: #231d20;
+    --text: #efe8ea;
+    --muted: #a99ca0;
+    --line: #33292c;
+    --accent: #f08aa0;
+    --accent-2: #d4b483;
+    --accent-soft: #3a1f27;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+    --hero-a: #6e0021;
+    --hero-b: #2e000e;
+  }
+
+  /* language switching: every bilingual pair is <span lang="en"> / <span lang="ko"> */
+  html[data-lang="en"] [lang="ko"]:not(html) { display: none !important; }
+  html[data-lang="ko"] [lang="en"]:not(html) { display: none !important; }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.65 "Plus Jakarta Sans", "Noto Sans KR", system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  html[data-lang="ko"] body { font-family: "Noto Sans KR", "Plus Jakarta Sans", system-ui, sans-serif; word-break: keep-all; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  em { font-style: italic; }
+
+  /* nav */
+  header.nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 1120px; margin: 0 auto; padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { font-weight: 800; font-size: 17px; color: var(--text); letter-spacing: -0.01em; }
+  .brand:hover { text-decoration: none; }
+  .nav-links { display: flex; gap: 22px; font-size: 14px; font-weight: 500; }
+  .nav-links a { color: var(--muted); }
+  .nav-links a:hover { color: var(--accent); text-decoration: none; }
+  .nav-tools { display: flex; align-items: center; gap: 8px; flex: none; }
+  .seg {
+    display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px;
+    background: var(--surface);
+  }
+  .seg button {
+    border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 12px; font-weight: 700;
+    padding: 4px 10px; border-radius: 999px; cursor: pointer;
+  }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .icon-btn {
+    border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+    border-radius: 999px; width: 32px; height: 32px; cursor: pointer; display: grid; place-items: center;
+  }
+  .icon-btn svg { width: 16px; height: 16px; }
+  @media (max-width: 860px) { .nav-links { display: none; } }
+
+  main { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
+
+  /* hero */
+  .hero {
+    position: relative; overflow: hidden;
+    border-radius: 24px;
+    background: linear-gradient(135deg, var(--hero-a), var(--hero-b));
+    color: #fff;
+    padding: 44px 40px;
+    display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center;
+    box-shadow: var(--shadow);
+  }
+  .hero::after {
+    content: ""; position: absolute; right: -120px; top: -120px; width: 380px; height: 380px;
+    border-radius: 50%; background: rgba(255, 255, 255, .08); pointer-events: none;
+  }
+  .avatar {
+    width: 180px; height: 180px; border-radius: 28px; overflow: hidden; flex: none;
+    border: 4px solid rgba(255, 255, 255, .35);
+    background: rgba(255, 255, 255, .15);
+    display: grid; place-items: center;
+    font-size: 56px; font-weight: 800; letter-spacing: -0.02em;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block; }
+  .avatar { width: 190px; height: 236px; }
+  @media (max-width: 720px) { .avatar { width: 128px; height: 160px; } }
+
+  /* colored icon tiles (research + skills) */
+  .tile-ico {
+    width: 42px; height: 42px; border-radius: 12px; flex: none; display: grid; place-items: center;
+    color: var(--c); background: color-mix(in srgb, var(--c) 13%, transparent);
+  }
+  .tile-ico svg { width: 22px; height: 22px; }
+  .chip { display: flex; gap: 14px; align-items: flex-start; }
+  .chip > div { min-width: 0; }
+  .c1 { --c: #b4123e; } .c2 { --c: #c2570c; } .c3 { --c: #0f8a7e; }
+  .c4 { --c: #4f46e5; } .c5 { --c: #8b3fd6; } .c6 { --c: #2f8f3a; } .c7 { --c: #0e7490; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .c1 { --c: #ff7a98; } :root:not([data-theme="light"]) .c2 { --c: #fb9a55; }
+    :root:not([data-theme="light"]) .c3 { --c: #4fd1c0; } :root:not([data-theme="light"]) .c4 { --c: #a5a8ff; }
+    :root:not([data-theme="light"]) .c5 { --c: #c9a1ff; } :root:not([data-theme="light"]) .c6 { --c: #7fd68a; }
+    :root:not([data-theme="light"]) .c7 { --c: #5cc8e0; }
+  }
+  :root[data-theme="dark"] .c1 { --c: #ff7a98; } :root[data-theme="dark"] .c2 { --c: #fb9a55; }
+  :root[data-theme="dark"] .c3 { --c: #4fd1c0; } :root[data-theme="dark"] .c4 { --c: #a5a8ff; }
+  :root[data-theme="dark"] .c5 { --c: #c9a1ff; } :root[data-theme="dark"] .c6 { --c: #7fd68a; }
+  :root[data-theme="dark"] .c7 { --c: #5cc8e0; }
+
+  /* publication cards with figure */
+  .pub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  @media (max-width: 760px) { .pub-grid { grid-template-columns: 1fr; } }
+  .pcard {
+    background: var(--surface-2); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .pfig {
+    display: block; background: #fff; aspect-ratio: 16 / 10; border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .pfig img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 10px; }
+  .pfig .credit {
+    position: absolute; right: 8px; bottom: 6px; font-size: 10px; color: #6b6265;
+    background: rgba(255,255,255,.85); padding: 1px 6px; border-radius: 6px;
+  }
+  .pfig.placeholder {
+    display: grid; place-items: center; text-align: center; color: #fff;
+    background: linear-gradient(135deg, var(--hero-a), var(--hero-b));
+  }
+  .pfig.placeholder svg { width: 54px; height: 54px; opacity: .9; margin-bottom: 8px; }
+  .pfig.placeholder span { font-weight: 700; font-size: 15px; opacity: .95; }
+  .pmeta {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding: 12px 18px; border-bottom: 1px dashed var(--line);
+  }
+  .pmeta .doi { font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+  .pmeta .doi svg { width: 14px; height: 14px; }
+  .pbadges { display: flex; gap: 6px; flex-wrap: wrap; }
+  .if-badge {
+    font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    background: var(--accent); color: #fff; letter-spacing: .02em;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .if-badge { color: #1d181a; } }
+  :root[data-theme="dark"] .if-badge { color: #1d181a; }
+  .pbody { padding: 14px 18px 18px; display: grid; gap: 6px; }
+
+  /* skills */
+  .skill { display: flex; gap: 14px; align-items: flex-start; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tags span {
+    font-size: 12.5px; padding: 3px 10px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--line); color: var(--text);
+  }
+
+  /* gallery */
+  .gallery { display: grid; grid-template-columns: 2fr 3fr; gap: 14px; }
+  .gallery figure { margin: 0; border-radius: 14px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--line); }
+  .gallery img { width: 100%; height: 340px; object-fit: cover; display: block; }
+  .gallery figcaption { padding: 10px 14px; font-size: 14px; color: var(--muted); }
+  @media (max-width: 700px) {
+    .gallery { grid-template-columns: 1fr; }
+    .gallery img { height: 260px; }
+  }
+  .hero h1 { font-size: clamp(34px, 5vw, 50px); line-height: 1.08; margin: 0; font-weight: 800; letter-spacing: -0.02em; }
+  .hero .alt-name { font-size: 18px; opacity: .8; margin: 6px 0 16px; font-weight: 500; }
+  .hero .role { font-size: 17px; font-weight: 600; margin: 0; }
+  .hero .affil { opacity: .85; margin: 2px 0 18px; font-size: 15px; }
+  .hero .lede { max-width: 640px; margin: 0 0 24px; opacity: .95; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; position: relative; z-index: 1; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 16px; border-radius: 999px; font-size: 14px; font-weight: 600;
+    background: rgba(255, 255, 255, .15); color: #fff; border: 1px solid rgba(255, 255, 255, .3);
+  }
+  .btn:hover { background: rgba(255, 255, 255, .25); text-decoration: none; }
+  .btn.primary { background: #fff; color: var(--hero-a); border-color: #fff; }
+  .btn.primary:hover { background: #fbeef1; }
+  .seg button[aria-pressed="true"] { color: #fff; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .seg button[aria-pressed="true"] { color: #1d181a; } }
+  :root[data-theme="dark"] .seg button[aria-pressed="true"] { color: #1d181a; }
+  .btn svg { width: 16px; height: 16px; }
+  @media (max-width: 720px) {
+    .hero { grid-template-columns: 1fr; padding: 32px 22px; gap: 22px; text-align: left; }
+    .avatar { width: 120px; height: 120px; border-radius: 22px; font-size: 40px; }
+  }
+
+  /* layout grid */
+  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; margin-top: 20px; }
+  .col-12 { grid-column: span 12; }
+  .col-8 { grid-column: span 8; }
+  .col-7 { grid-column: span 7; }
+  .col-5 { grid-column: span 5; }
+  .col-4 { grid-column: span 4; }
+  @media (max-width: 900px) {
+    .col-8, .col-7, .col-5, .col-4 { grid-column: span 12; }
+  }
+
+  .panel {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+    padding: 26px 26px 22px; box-shadow: var(--shadow);
+  }
+  @media (max-width: 560px) { .panel { padding: 22px 18px 18px; border-radius: 16px; } }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+  h2 {
+    margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.01em;
+    display: flex; align-items: center; gap: 10px;
+  }
+  h2 .ico {
+    width: 32px; height: 32px; border-radius: 10px; background: var(--accent-soft); color: var(--accent);
+    display: grid; place-items: center; flex: none;
+  }
+  h2 .ico svg { width: 17px; height: 17px; }
+  .note { color: var(--muted); font-size: 13px; margin: 0; }
+
+  /* news */
+  .news { list-style: none; margin: 0; padding: 0; }
+  .news li { display: grid; grid-template-columns: 92px 1fr; gap: 14px; padding: 11px 0; border-top: 1px dashed var(--line); font-size: 15px; }
+  .news li:first-child { border-top: 0; padding-top: 0; }
+  .date {
+    font-size: 12px; font-weight: 700; color: var(--accent-2); font-variant-numeric: tabular-nums;
+    padding-top: 2px; letter-spacing: .02em;
+  }
+
+  /* interests */
+  .chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .chip {
+    background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px;
+  }
+  .chip strong { display: block; font-size: 15px; margin-bottom: 3px; }
+  .chip > div > span { color: var(--muted); font-size: 14px; }
+
+  /* timeline */
+  .tl { list-style: none; margin: 0; padding: 0; position: relative; }
+  .tl li { position: relative; padding: 0 0 18px 22px; }
+  .tl li:last-child { padding-bottom: 0; }
+  .tl li::before {
+    content: ""; position: absolute; left: 0; top: 8px; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--surface); border: 2px solid var(--accent);
+  }
+  .tl li::after {
+    content: ""; position: absolute; left: 5px; top: 22px; bottom: 2px; width: 0; border-left: 2px solid var(--line);
+  }
+  .tl li:last-child::after { display: none; }
+  .tl .when { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
+  .tl .what { font-weight: 700; display: block; line-height: 1.45; }
+  .tl .sub { display: block; color: var(--muted); font-size: 14px; margin-top: 2px; }
+
+  .sublabel {
+    font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em;
+    color: var(--accent); margin: 20px 0 10px;
+  }
+  .sublabel:first-child { margin-top: 0; }
+
+  /* publications */
+  .pubs { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .pub {
+    background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px;
+    display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: start;
+  }
+  .pub-title { font-weight: 700; line-height: 1.45; }
+  .pub-authors { color: var(--muted); font-size: 14px; grid-column: 1; }
+  .pub-authors .me { color: var(--text); font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .pub-venue { font-size: 14px; grid-column: 1; }
+  .pub-side { grid-row: 1 / span 3; grid-column: 2; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  .badge.green { background: color-mix(in srgb, var(--accent-2) 16%, transparent); color: var(--accent-2); }
+  .doi { font-size: 13px; font-weight: 600; white-space: nowrap; }
+  @media (max-width: 600px) {
+    .pub { grid-template-columns: 1fr; }
+    .pub-side { grid-row: auto; grid-column: 1; flex-direction: row; flex-wrap: wrap; align-items: center; }
+  }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+  .skill { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .skill strong { display: block; margin-bottom: 4px; }
+  .skill p { margin: 0; color: var(--muted); font-size: 14px; }
+
+  footer {
+    max-width: 1120px; margin: 0 auto; padding: 8px 16px 40px; color: var(--muted); font-size: 13px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top"><span lang="en">Ye Eun Baek</span><span lang="ko">백예은</span></a>
+    <nav class="nav-links">
+      <a href="#news"><span lang="en">News</span><span lang="ko">소식</span></a>
+      <a href="#research"><span lang="en">Research</span><span lang="ko">연구</span></a>
+      <a href="#education"><span lang="en">Education</span><span lang="ko">학력</span></a>
+      <a href="#teaching"><span lang="en">Teaching</span><span lang="ko">강의</span></a>
+      <a href="#publications"><span lang="en">Publications</span><span lang="ko">논문</span></a>
+      <a href="#skills"><span lang="en">Skills</span><span lang="ko">기술</span></a>
+      <a href="#life"><span lang="en">Life</span><span lang="ko">일상</span></a>
+    </nav>
+    <div class="nav-tools">
+      <div class="seg" role="group" aria-label="Language">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="ko" aria-pressed="false">KO</button>
+      </div>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="avatar" id="avatar">
+      <img src="images/profile.webp" alt="Ye Eun Baek" onerror="this.remove(); document.getElementById('avatar').textContent='YB';">
+    </div>
+    <div>
+      <h1><span lang="en">Ye Eun Baek</span><span lang="ko">백예은</span></h1>
+      <p class="alt-name"><span lang="en">백예은</span><span lang="ko">Ye Eun Baek</span></p>
+      <p class="role">
+        <span lang="en">Incoming Ph.D. Student in Bioinformatics</span>
+        <span lang="ko">생명정보학 박사과정 입학 예정 (2027)</span>
+      </p>
+      <p class="affil">
+        <span lang="en">Department of Biotechnology and Bioinformatics, Korea University (Sejong)</span>
+        <span lang="ko">고려대학교(세종) 생명정보공학과</span>
+      </p>
+      <p class="lede">
+        <span lang="en">I study how age-associated chronic inflammation drives tissue dysfunction — from innate immune signaling and the NLRP3 inflammasome to skeletal muscle aging and neuroinflammation — combining in vivo disease models, <em>C. elegans</em> genetics, and single-cell and spatial transcriptomics.</span>
+        <span lang="ko">노화에 따른 만성 염증이 어떻게 조직 기능 저하를 일으키는지 연구합니다. 선천면역 신호와 NLRP3 인플라마좀부터 골격근 노화, 신경염증까지 다루며, 동물 질환 모델, <em>C. elegans</em> 유전학, 단일세포·공간 전사체 분석을 함께 활용합니다.</span>
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="BaekYeEun_CV.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>
+          <span lang="en">Download CV</span><span lang="ko">CV 다운로드</span>
+        </a>
+        <a class="btn" href="mailto:yeen0831@korea.ac.kr">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          yeen0831@korea.ac.kr
+        </a>
+        <a class="btn" href="https://orcid.org/0009-0001-9823-4504" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 8v8M13 8h1.5a4 4 0 0 1 0 8H13z"/></svg>
+          ORCID
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid">
+
+    <!-- News -->
+    <section class="panel col-5" id="news">
+      <div class="panel-head">
+        <h2><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h13a2 2 0 0 1 2 2v12H6a2 2 0 0 1-2-2z M19 9h1a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2 M8 9h7M8 13h7M8 17h4"/></svg></span><span lang="en">News</span><span lang="ko">소식</span></h2>
+      </div>
+      <ul class="news">
+        <li><span class="date">2027</span><span><span lang="en">Joining Korea University (Sejong) as a Ph.D. student in Bioinformatics.</span><span lang="ko">고려대학교(세종) 생명정보학 박사과정에 입학합니다.</span></span></li>
+        <li><span class="date">2026</span><span><span lang="en">Four papers published or accepted, including a first-author paper in <em>Innovations in Acupuncture and Medicine</em>.</span><span lang="ko"><em>Innovations in Acupuncture and Medicine</em> 제1저자 논문을 포함해 논문 4편이 게재·승인되었습니다.</span></span></li>
+        <li><span class="date">2026 Spring</span><span><span lang="en">Invited workshop on <em>C. elegans</em> experimental techniques at Gachon University.</span><span lang="ko">가천대학교에서 <em>C. elegans</em> 실험 기법 워크숍 초청 강연을 했습니다.</span></span></li>
+        <li><span class="date">2025</span><span><span lang="en">Poster on Regnase-1 at the Cold Spring Harbor Asia Conference, Suzhou, China.</span><span lang="ko">Cold Spring Harbor Asia Conference(중국 쑤저우)에서 Regnase-1 연구로 포스터 발표를 했습니다.</span></span></li>
+        <li><span class="date">2025 Spring</span><span><span lang="en">Started teaching at Jeonbuk Science College.</span><span lang="ko">전북과학대학교에서 강의를 시작했습니다.</span></span></li>
+        <li><span class="date">2025 Feb</span><span><span lang="en">Received M.S. in Food Science and Biotechnology from Woosuk University.</span><span lang="ko">우석대학교 식품생명공학 석사 학위를 받았습니다.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Research interests -->
+    <section class="panel col-7" id="research">
+      <div class="panel-head">
+        <h2><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7 15h10"/></svg></span><span lang="en">Research Interests</span><span lang="ko">연구 관심 분야</span></h2>
+      </div>
+      <div class="chips">
+        <div class="chip c1">
+          <span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.3 1.2-3.6 2.4-4.8.3 1.6 1.1 2.6 2.1 2.8-.6-2.7-.4-5.2.5-8z"/></svg></span>
+          <div><strong><span lang="en">Inflammaging &amp; immunosenescence</span><span lang="ko">염증노화 · 면역노화</span></strong><span><span lang="en">How age-associated chronic inflammation drives tissue dysfunction.</span><span lang="ko">노화 관련 만성 염증이 조직 기능 저하를 일으키는 기전</span></span></div>
+        </div>
+        <div class="chip c2">
+          <span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></span>
+          <div><strong><span lang="en">Skeletal muscle aging &amp; sarcopenia</span><span lang="ko">골격근 노화 · 근감소증</span></strong><span><span lang="en">Crosstalk among FAPs, immune cells, and muscle stem cells in the muscle niche.</span><span lang="ko">근육 니치 내 섬유지방전구세포(FAP), 면역세포, 근줄기세포 간 상호작용</span></span></div>
+        </div>
+        <div class="chip c3">
+          <span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="12" r="2.5"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M7.5 7.5 10 10M16.5 7.5 14 10M7.5 16.5 10 14M16.5 16.5 14 14"/></svg></span>
+          <div><strong><span lang="en">Single-cell &amp; spatial transcriptomics</span><span lang="ko">단일세포 · 공간 전사체</span></strong><span><span lang="en">Cell–cell interactions in inflammation and aging.</span><span lang="ko">염증과 노화에서의 세포 간 상호작용 분석</span></span></div>
+        </div>
+        <div class="chip c4">
+          <span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <div><strong><span lang="en">Innate immunity</span><span lang="ko">선천면역</span></strong><span><span lang="en">NLRP3 inflammasome regulation and inflammatory cell death.</span><span lang="ko">NLRP3 인플라마좀 조절과 염증성 세포사멸</span></span></div>
+        </div>
+        <div class="chip c5">
+          <span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5a3 3 0 0 0-3 3 3 3 0 0 0-2.5 4.5A3 3 0 0 0 5 16a3 3 0 0 0 4.5 3.5V3.5zM14.5 3.5a3 3 0 0 1 3 3 3 3 0 0 1 2.5 4.5A3 3 0 0 1 19 16a3 3 0 0 1-4.5 3.5V3.5z"/></svg></span>
+          <div><strong><span lang="en">Neuroinflammation</span><span lang="ko">신경염증 · 퇴행성 뇌질환</span></strong><span><span lang="en">Neurodegenerative disease, with a focus on Parkinson's disease.</span><span lang="ko">파킨슨병을 중심으로 한 신경퇴행성 질환</span></span></div>
+        </div>
+        <div class="chip c6">
+          <span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19 13 11"/></svg></span>
+          <div><strong><span lang="en">Natural products</span><span lang="ko">천연물</span></strong><span><span lang="en">Bioactive compounds as anti-inflammatory and anti-aging interventions.</span><span lang="ko">항염증·항노화 소재로서의 천연물 유래 생리활성 물질</span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="panel col-5" id="education">
+      <div class="panel-head">
+        <h2><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z M6 11v5c2 2 10 2 12 0v-5"/></svg></span><span lang="en">Education</span><span lang="ko">학력</span></h2>
+      </div>
+      <ul class="tl">
+        <li><span class="when">2027 –</span><span class="what"><span lang="en">Ph.D. (incoming), Bioinformatics</span><span lang="ko">생명정보학 박사과정 (입학 예정)</span></span><span class="sub"><span lang="en">Korea University (Sejong)</span><span lang="ko">고려대학교(세종)</span></span></li>
+        <li><span class="when">2023 – 2025</span><span class="what"><span lang="en">M.S., Food Science and Biotechnology</span><span lang="ko">식품생명공학 석사</span></span><span class="sub"><span lang="en">Woosuk University · conferred Feb 2025</span><span lang="ko">우석대학교 식품생명공학과 · 2025년 2월 졸업</span></span></li>
+        <li><span class="when">2020 – 2022</span><span class="what"><span lang="en">B.S., Bio-Functional Food Science</span><span lang="ko">바이오기능식품학 학사</span></span><span class="sub"><span lang="en">Jeonju University · conferred Feb 2022</span><span lang="ko">전주대학교 바이오기능식품학과 · 2022년 2월 졸업</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Experience -->
+    <section class="panel col-7" id="experience">
+      <div class="panel-head">
+        <h2><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></span><span lang="en">Professional Appointments</span><span lang="ko">경력</span></h2>
+      </div>
+      <ul class="tl">
+        <li><span class="when">2023 – 2025</span><span class="what"><span lang="en">Research Assistant · Dept. of Clinical Pharmacology, College of Korean Medicine, Woosuk University</span><span lang="ko">연구원 · 우석대학교 한의과대학 임상약리학교실</span></span><span class="sub"><span lang="en">Pharmacological research for anti-inflammation, brain diseases, and new drug development focusing on innate immunity.</span><span lang="ko">선천면역을 중심으로 한 항염증, 뇌질환, 신약개발 약리 연구</span></span></li>
+        <li><span class="when">2023</span><span class="what"><span lang="en">Research Assistant · Basic Genetics <em>C. elegans</em> Lab, Dept. of Food Science and Biotechnology, Woosuk University</span><span lang="ko">연구원 · 우석대학교 식품생명공학과 기초유전학 <em>C. elegans</em> 연구실</span></span><span class="sub"><span lang="en">Genetic research using <em>C. elegans</em> to evaluate antioxidant and anti-aging functions.</span><span lang="ko"><em>C. elegans</em>를 이용한 항산화·항노화 기능 평가 유전학 연구</span></span></li>
+        <li><span class="when">2022 – 2023</span><span class="what"><span lang="en">Staff, Manufacturing &amp; Quality Control (Team 3) · Daedoo Foods Co., Ltd.</span><span lang="ko">사원, 생산·품질관리 3팀 · 대두식품(주)</span></span><span class="sub"><span lang="en">Responsible for production and quality control.</span><span lang="ko">생산 및 품질관리 담당</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Teaching -->
+    <section class="panel col-12" id="teaching">
+      <div class="panel-head">
+        <h2><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><span lang="en">Teaching &amp; Invited Talks</span><span lang="ko">강의 및 초청 강연</span></h2>
+      </div>
+      <div class="grid" style="margin-top:0">
+        <div class="col-7">
+          <p class="sublabel"><span lang="en">Instructor · Dept. of Agricultural and Life Sciences and Biotechnology, Jeonbuk Science College</span><span lang="ko">강사 · 전북과학대학교 농생명바이오과</span></p>
+          <ul class="tl">
+            <li><span class="when"><span lang="en">2026 Fall</span><span lang="ko">2026 2학기</span></span><span class="what"><span lang="en">Natural Product Separation and Analysis · Health Functional Foods · Capstone Design</span><span lang="ko">천연물분리분석 · 건강기능식품 · 캡스톤디자인</span></span></li>
+            <li><span class="when"><span lang="en">2026 Spring</span><span lang="ko">2026 1학기</span></span><span class="what"><span lang="en">Food Processing · Food Microbiology</span><span lang="ko">식품가공학 · 식품미생물학</span></span></li>
+            <li><span class="when"><span lang="en">2025 Fall</span><span lang="ko">2025 2학기</span></span><span class="what"><span lang="en">Natural Product Separation and Analysis · Health Functional Foods · Capstone Design</span><span lang="ko">천연물분리분석 · 건강기능식품 · 캡스톤디자인</span></span></li>
+            <li><span class="when"><span lang="en">2025 Spring</span><span lang="ko">2025 1학기</span></span><span class="what"><span lang="en">Food Processing</span><span lang="ko">식품가공학</span></span></li>
+          </ul>
+        </div>
+        <div class="col-5">
+          <p class="sublabel"><span lang="en">Invited Speaker</span><span lang="ko">초청 강연</span></p>
+          <ul class="tl">
+            <li><span class="when"><span lang="en">2026 Spring</span><span lang="ko">2026 1학기</span></span><span class="what"><span lang="en">Workshop: Basic Education and Experimental Techniques for <em>C. elegans</em></span><span lang="ko">워크숍: <em>C. elegans</em> 기초 교육 및 실험 기법</span></span><span class="sub"><span lang="en">Dept. of Preventive Medicine, College of Korean Medicine, Gachon University</span><span lang="ko">가천대학교 한의과대학 예방의학교실</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Publications -->
+    <section class="panel col-12" id="publications">
+      <div class="panel-head">
+        <h2><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z M14 3v6h6 M8 13h8M8 17h5"/></svg></span><span lang="en">Publications</span><span lang="ko">논문</span></h2>
+        <p class="note"><span lang="en">† equal contribution · * corresponding author</span><span lang="ko">† 공동 제1저자 · * 교신저자</span></p>
+      </div>
+
+      <p class="sublabel"><span lang="en">Peer-reviewed articles</span><span lang="ko">학술지 논문</span></p>
+      <div class="pub-grid">
+        <article class="pcard">
+          <a class="pfig" href="https://doi.org/10.1186/s44424-026-00076-w" target="_blank" rel="noopener">
+            <img src="images/pub_iam.jpg" alt="Graphical abstract: BUM formulation in MPTP mouse and MPP+ C. elegans models" loading="lazy">
+            <span class="credit">Graphical abstract · CC BY 4.0</span>
+          </a>
+          <div class="pmeta">
+            <a class="doi" href="https://doi.org/10.1186/s44424-026-00076-w" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>doi:10.1186/s44424-026-00076-w</a>
+            <span class="pbadges"><span class="badge green"><span lang="en">First author</span><span lang="ko">제1저자</span></span></span>
+          </div>
+          <div class="pbody">
+            <span class="pub-title">Neuroprotective effects of the Calculus Bovis-Fel Ursi-Moschus formulation in experimental models of Parkinson's disease</span>
+            <span class="pub-authors"><span class="me">Baek YE</span>†, Gong J†, Yang G†, Park SB, Khan A, Kim JU, Yook TH*, Jang JY*</span>
+            <span class="pub-venue"><em>Innovations in Acupuncture and Medicine</em> (2026) 19: 28</span>
+          </div>
+        </article>
+
+        <article class="pcard">
+          <a class="pfig" href="https://doi.org/10.3390/nu18142350" target="_blank" rel="noopener">
+            <img src="images/pub_nutrients.jpg" alt="Figure 2: behavioral tests in MPTP-treated mice" loading="lazy">
+            <span class="credit">Fig. 2 · CC BY 4.0</span>
+          </a>
+          <div class="pmeta">
+            <a class="doi" href="https://doi.org/10.3390/nu18142350" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>doi:10.3390/nu18142350</a>
+            <span class="pbadges"><span class="if-badge">IF 5.6</span></span>
+          </div>
+          <div class="pbody">
+            <span class="pub-title">Neuroprotective effects of distilled extract of <em>Zanthoxylum piperitum</em> in Parkinson's disease models</span>
+            <span class="pub-authors">Park SB†, Gong J†, Yang G†, <span class="me">Baek YE</span>, Khan A, Yook TH, Jang JY*, Kim JU*</span>
+            <span class="pub-venue"><em>Nutrients</em> (2026) 18(14): 2350</span>
+          </div>
+        </article>
+
+        <article class="pcard">
+          <a class="pfig" href="https://doi.org/10.3791/73893" target="_blank" rel="noopener">
+            <img src="images/pub_jove.jpg" alt="Figure 4: AI-based myofiber morphometry of young and aged muscle" loading="lazy">
+            <span class="credit">Fig. 4 · © 2026 JoVE</span>
+          </a>
+          <div class="pmeta">
+            <a class="doi" href="https://doi.org/10.3791/73893" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>doi:10.3791/73893</a>
+            <span class="pbadges"><span class="badge"><span lang="en">Methods</span><span lang="ko">방법론</span></span></span>
+          </div>
+          <div class="pbody">
+            <span class="pub-title">Artificial intelligence-assisted image analysis of mouse skeletal muscle histology for myofiber morphometry and aging-associated phenotyping</span>
+            <span class="pub-authors">Kim E†, Hwang Y†, <span class="me">Baek YE</span>, Cho EJ, Lee JH*, Kim S*</span>
+            <span class="pub-venue"><em>Journal of Visualized Experiments</em> (2026) (237): e73893</span>
+          </div>
+        </article>
+
+        <article class="pcard">
+          <a class="pfig" href="https://doi.org/10.1021/acs.jnatprod.5c01441" target="_blank" rel="noopener">
+            <img src="images/pub_jnp.png" alt="Visual abstract: spirocyclic adducts of tryptanthrin with indole monoamines" loading="lazy">
+            <span class="credit">Visual abstract · © 2026 ACS</span>
+          </a>
+          <div class="pmeta">
+            <a class="doi" href="https://doi.org/10.1021/acs.jnatprod.5c01441" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>doi:10.1021/acs.jnatprod.5c01441</a>
+            <span class="pbadges"><span class="if-badge">IF 4.1</span><span class="badge"><span lang="en">Accepted</span><span lang="ko">게재 승인</span></span></span>
+          </div>
+          <div class="pbody">
+            <span class="pub-title">Spirocyclic adduct formation of tryptanthrin with indole monoamines under biomimetic acidic conditions</span>
+            <span class="pub-authors">Kwon KM, Lee K, Park SY, <span class="me">Baek YE</span>, Lee S, Kim DK, Chae YJ, Yang G, Chea JM*, Hwang IH*</span>
+            <span class="pub-venue"><em>Journal of Natural Products</em> (2026)</span>
+          </div>
+        </article>
+      </div>
+
+      <p class="sublabel" style="margin-top:26px"><span lang="en">Conference presentations</span><span lang="ko">학회 발표</span></p>
+      <ol class="pubs">
+        <li class="pub">
+          <span class="pub-title">Regnase-1 is an endoribonuclease that regulates the stability of pro-inflammatory mRNAs, bridging innate immunity and cell death pathways</span>
+          <span class="pub-authors">Kim SW, <span class="me">Baek YE</span>, Park SB, Han JM, Yang GS*</span>
+          <span class="pub-venue">2025 Cold Spring Harbor Asia Conference · Suzhou, China</span>
+          <span class="pub-side"><span class="badge"><span lang="en">Poster</span><span lang="ko">포스터</span></span></span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Skills -->
+    <section class="panel col-12" id="skills">
+      <div class="panel-head">
+        <h2><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><span lang="en">Key Skills</span><span lang="ko">보유 기술</span></h2>
+      </div>
+      <div class="skills">
+        <div class="skill c1">
+          <span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8M3 22h18M14 22a7 7 0 1 0 0-14h-1M9 14h2M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2zM12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg></span>
+          <div><strong><span lang="en">Histology &amp; imaging</span><span lang="ko">조직학 · 이미징</span></strong>
+            <div class="tags"><span>H&amp;E</span><span>Toluidine blue</span><span>IHC / IF</span><span>Fluorescence microscopy</span><span>ImageJ</span></div></div>
+        </div>
+        <div class="skill c4">
+          <span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6a4 4 0 0 1 4 4v1a5 5 0 0 1-5 5H8a4 4 0 0 1-4-4 3 3 0 0 1 3-3h1"/><circle cx="17" cy="5" r="2"/><circle cx="11" cy="5" r="2"/><path d="M8 16v3M13 16v3M4 12c-1.5 0-2 1-2 2"/></svg></span>
+          <div><strong><span lang="en">In vivo disease models</span><span lang="ko">동물 질환 모델</span></strong>
+            <div class="tags"><span lang="en">Neurodegeneration models</span><span lang="ko">신경퇴행성 질환 모델</span><span lang="en">Inflammatory disease models</span><span lang="ko">염증성 질환 모델</span><span lang="en">Stereotaxic surgery</span><span lang="ko">뇌정위 수술</span><span lang="en">Phenotyping</span><span lang="ko">표현형 분석</span><span lang="en">Tissue collection</span><span lang="ko">조직 채취·균질화</span></div></div>
+        </div>
+        <div class="skill c3">
+          <span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c2-1 3-4 5-4s2 3 4 3 3-6 5-8 2.5-2 2.5-2"/><circle cx="20.5" cy="5" r="1" fill="currentColor"/></svg></span>
+          <div><strong><em>C. elegans</em></strong>
+            <div class="tags"><span>RNAi feeding</span><span lang="en">Lifespan assay</span><span lang="ko">수명 분석</span><span lang="en">Locomotion assay</span><span lang="ko">운동성 분석</span><span>N2 · BZ555 · CL2166</span><span>SYS81 · NL5901 · CF1553</span></div></div>
+        </div>
+        <div class="skill c2">
+          <span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="9" ry="7"/><circle cx="10" cy="11" r="2.5"/><circle cx="15.5" cy="14" r="1"/><circle cx="15" cy="9" r=".8"/></svg></span>
+          <div><strong><span lang="en">Cell culture &amp; in vitro assays</span><span lang="ko">세포 배양 · in vitro</span></strong>
+            <div class="tags"><span>HaCaT</span><span>Neuro-2A</span><span>HEK293</span><span>BMDM</span><span>MTT</span><span>LDH</span></div></div>
+        </div>
+        <div class="skill c5">
+          <span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3c0 4 8 5 8 9s-8 5-8 9M16 3c0 4-8 5-8 9s8 5 8 9M9 6h6M9 18h6M10.5 12h3"/></svg></span>
+          <div><strong><span lang="en">Molecular biology &amp; proteins</span><span lang="ko">분자생물학 · 단백질</span></strong>
+            <div class="tags"><span>qPCR / RT-qPCR</span><span>Western blot</span><span>Protein array</span><span>SDS-PAGE</span><span>Bradford</span><span>ELISA</span></div></div>
+        </div>
+        <div class="skill c6">
+          <span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7 15h10"/></svg></span>
+          <div><strong><span lang="en">Natural products &amp; biochemistry</span><span lang="ko">천연물 · 생화학</span></strong>
+            <div class="tags"><span lang="en">Efficacy evaluation</span><span lang="ko">효능 평가</span><span lang="en">Fractionation</span><span lang="ko">분획</span><span>SPR</span><span lang="en">HME nanoformulation</span><span lang="ko">HME 나노제형</span><span>ROS · SOD · Catalase</span></div></div>
+        </div>
+        <div class="skill c7">
+          <span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>
+          <div><strong><span lang="en">Data analysis &amp; visualization</span><span lang="ko">데이터 분석 · 시각화</span></strong>
+            <div class="tags"><span lang="en">Omics interpretation</span><span lang="ko">오믹스 해석</span><span lang="en">Dose-response</span><span lang="ko">용량-반응 분석</span><span lang="en">Regression · correlation</span><span lang="ko">회귀·상관 분석</span><span lang="en">Heatmaps</span><span lang="ko">히트맵</span><span lang="en">Scientific figures</span><span lang="ko">논문 그림·그래픽 초록</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Life -->
+    <section class="panel col-12" id="life">
+      <div class="panel-head">
+        <h2><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 8"/></svg></span><span lang="en">Beyond the Bench</span><span lang="ko">연구실 밖에서</span></h2>
+      </div>
+      <div class="gallery">
+        <figure>
+          <img src="images/hanok.webp" alt="Ye Eun Baek sitting in front of a hanok" loading="lazy" style="object-position: 55% 72%">
+          <figcaption><span lang="en">Taking a break at a hanok.</span><span lang="ko">한옥 앞에서 잠깐의 휴식</span></figcaption>
+        </figure>
+        <figure>
+          <img src="images/lab.webp" alt="Lab members gathered at a café" loading="lazy" style="object-position: 50% 60%">
+          <figcaption><span lang="en">With lab members.</span><span lang="ko">연구실 사람들과 함께</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <span>© <span id="yr">2026</span> Ye Eun Baek</span>
+  <span><span lang="en">Last updated Dec 2026</span><span lang="ko">최종 업데이트 2026년 12월</span></span>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+
+    function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+    // language
+    var langBtns = document.querySelectorAll('[data-set-lang]');
+    function setLang(lang) {
+      root.setAttribute('data-lang', lang);
+      langBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)); });
+      store('lang', lang);
+    }
+    langBtns.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.setLang); }); });
+    setLang(load('lang') || 'en');
+
+    // theme
+    var saved = load('theme');
+    if (saved) root.setAttribute('data-theme', saved);
+    document.getElementById('themeBtn').addEventListener('click', function () {
+      var cur = root.getAttribute('data-theme');
+      var dark = cur ? cur === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var next = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      store('theme', next);
+    });
+
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>
